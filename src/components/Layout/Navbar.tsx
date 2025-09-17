@@ -1,14 +1,15 @@
 import React from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { Home, Search, Heart, User, Wallet } from 'lucide-react';
+import { Home, Search, Heart, User, Wallet, LogOut } from 'lucide-react';
 
 interface NavbarProps {
   onConnectWallet: () => void;
+  onDisconnectWallet: () => void;
   walletConnected: boolean;
   walletAddress?: string;
 }
 
-export const Navbar: React.FC<NavbarProps> = ({ onConnectWallet, walletConnected, walletAddress }) => {
+export const Navbar: React.FC<NavbarProps> = ({ onConnectWallet, onDisconnectWallet, walletConnected, walletAddress }) => {
   const location = useLocation();
 
   const isActive = (path: string) => location.pathname === path;
@@ -72,21 +73,31 @@ export const Navbar: React.FC<NavbarProps> = ({ onConnectWallet, walletConnected
           </div>
 
           <div className="flex items-center space-x-4">
-            <button
-              onClick={onConnectWallet}
-              className={`flex items-center space-x-2 px-4 py-2 rounded-lg font-medium transition-all duration-300 ${
-                walletConnected
-                  ? 'bg-emerald-100 text-emerald-700 hover:bg-emerald-200'
-                  : 'bg-gradient-to-r from-blue-600 to-emerald-500 text-white hover:from-blue-700 hover:to-emerald-600 shadow-lg hover:shadow-xl transform hover:scale-105'
-              }`}
-            >
-              <Wallet className="w-4 h-4" />
-              <span className="hidden sm:block">
-                {walletConnected
-                  ? walletAddress || 'Wallet Connected'
-                  : 'Connect Wallet'}
-              </span>
-            </button>
+            {!walletConnected ? (
+              <button
+                onClick={onConnectWallet}
+                className="flex items-center space-x-2 px-4 py-2 rounded-lg font-medium transition-all duration-300 bg-gradient-to-r from-blue-600 to-emerald-500 text-white hover:from-blue-700 hover:to-emerald-600 shadow-lg hover:shadow-xl transform hover:scale-105"
+              >
+                <Wallet className="w-4 h-4" />
+                <span className="hidden sm:block">Connect Wallet</span>
+              </button>
+            ) : (
+              <div className="flex items-center space-x-2">
+                <button
+                  className="flex items-center space-x-2 px-4 py-2 rounded-lg font-medium bg-emerald-100 text-emerald-700 hover:bg-emerald-200 transition-all duration-300"
+                >
+                  <Wallet className="w-4 h-4" />
+                  <span className="hidden sm:block">{walletAddress}</span>
+                </button>
+                <button
+                  onClick={onDisconnectWallet}
+                  className="flex items-center space-x-2 px-3 py-2 rounded-lg font-medium bg-red-100 text-red-600 hover:bg-red-200 transition-all duration-300"
+                  title="Disconnect Wallet"
+                >
+                  <LogOut className="w-4 h-4" />
+                </button>
+              </div>
+            )}
           </div>
         </div>
       </div>

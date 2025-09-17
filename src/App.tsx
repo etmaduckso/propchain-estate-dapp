@@ -77,6 +77,10 @@ const AppContent: React.FC = () => {
       {/* Navbar recebe props para controlar o botão de conexão e exibir o endereço */}
       <Navbar 
         onConnectWallet={handleConnectWallet}
+        onDisconnectWallet={() => {
+          setWalletAddress(null);
+          setWalletModalOpen(false);
+        }}
         walletConnected={!!walletAddress}
         walletAddress={walletAddress ? getShortAddress(walletAddress) : undefined}
       />
